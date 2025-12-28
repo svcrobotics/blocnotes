@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+.prose pre {
+  @apply bg-black/70 border border-white/10 rounded-2xl p-4 overflow-x-auto;
+}
+
+.prose code {
+  @apply text-emerald-300;
+}
+
+.prose pre code {
+  @apply text-gray-100;
+}
+
+.note-preview {
+  /* ajuste ici : 10-14rem selon ce que tu veux */
+  max-height: 12rem;
+}
+
+.note-preview .prose pre {
+  max-height: 8rem;
+  overflow: hidden;
+}
+
+.note-preview--sm {
+  max-height: 9rem; /* ~ 3-4 lignes selon contenu */
+}
+
+.prose a { @apply text-violet-300 hover:text-violet-200; }
+.prose hr { @apply border-white/10; }
+.prose blockquote { @apply border-l-violet-400/40 text-gray-200; }
+
+.mermaid {
+  @apply bg-black/30 border border-white/10 rounded-2xl p-4 overflow-x-auto;
+}
+
+.mermaid svg {
+  max-width: 100%;
+}

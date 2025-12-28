@@ -1,0 +1,77 @@
+<%= form_with model: [@project, @task], class: "space-y-6" do |f| %>
+  <% if @task.errors.any? %>
+    <div class="rounded-3xl border border-rose-500/20 bg-rose-500/10 p-5 text-rose-200">
+      <div class="font-semibold">Erreurs</div>
+      <ul class="mt-3 list-disc pl-5 space-y-1 text-sm text-rose-200/90">
+        <% @task.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-4 sm:grid-cols-6">
+    <div class="sm:col-span-4">
+      <%= f.label :title, "Titre", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.text_field :title,
+        placeholder: "Ex: Intégrer la recherche, Ajouter le Gantt…",
+        class: "w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= f.label :status, "Statut", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.select :status, Task.statuses.keys.map { |k| [k, k] }, {},
+        class: "w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-6">
+    <div class="sm:col-span-2">
+      <%= f.label :priority, "Priorité", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.select :priority, Task.priorities.keys.map { |k| [k, k] }, {},
+        class: "w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= f.label :start_on, "Début", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.date_field :start_on,
+        class: "w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= f.label :due_on, "Échéance", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.date_field :due_on,
+        class: "w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-6">
+    <div class="sm:col-span-3">
+      <%= f.label :progress, "Progression (%)", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.number_field :progress, min: 0, max: 100, step: 5,
+        class: "w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+      <p class="mt-2 text-xs text-gray-400">0 à 100. (Optionnel mais utile pour le Gantt.)</p>
+    </div>
+
+    <div class="sm:col-span-3">
+      <%= f.label :position, "Ordre", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.number_field :position, step: 1,
+        class: "w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+      <p class="mt-2 text-xs text-gray-400">Plus petit = plus haut dans la colonne.</p>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :description_md, "Description (Markdown optionnel)", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+    <%= f.text_area :description_md, rows: 10,
+      placeholder: "Détails, checklist, liens…",
+      class: "w-full rounded-3xl border border-white/10 bg-white/5 px-4 py-4 font-mono text-sm text-gray-100 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= f.submit class: "rounded-2xl bg-white text-black px-5 py-3 font-semibold hover:bg-gray-100" %>
+
+    <%= link_to "Annuler", project_path(@project),
+      class: "rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-semibold text-gray-200 hover:bg-white/7" %>
+  </div>
+<% end %>

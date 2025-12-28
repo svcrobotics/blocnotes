@@ -1,0 +1,126 @@
+<%= form_with model: @note, class: "space-y-6" do |f| %>
+  <% if @note.errors.any? %>
+    <div class="rounded-3xl border border-rose-500/20 bg-rose-500/10 p-5 text-rose-200">
+      <div class="font-semibold">Erreurs</div>
+      <ul class="mt-3 list-disc pl-5 space-y-1 text-sm text-rose-200/90">
+        <% @note.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div class="sm:col-span-2">
+      <%= f.label :title, "Titre", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.text_field :title,
+        placeholder: "Ex: Idées pour la feature tags…",
+        class: "w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+    </div>
+
+    <div>
+      <%= f.label :status, "Statut", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.select :status, Note.statuses.keys.map { |k| [k, k] }, {},
+        class: "w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-5">
+    <div class="lg:col-span-3">
+      <%= f.label :body_md, "Markdown", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.text_area :body_md, id: "note_body_md", rows: 18,
+        placeholder: "# Titre\n\nUn paragraphe…\n\n```rb\nputs 'yo'\n```",
+        class: "w-full rounded-3xl border border-white/10 bg-white/5 px-4 py-4 font-mono text-sm text-gray-100 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+    </div>
+
+    <div>
+      <%= f.label :tags_csv, "Tags", class: "block text-sm font-semibold text-gray-200 mb-2" %>
+      <%= f.text_field :tags_csv,
+        placeholder: "ex: rails, bitcoin, idées",
+        value: @note.tags_csv,
+        class: "w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-400/40" %>
+      <p class="mt-2 text-xs text-gray-400">Sépare par des virgules.</p>
+    </div>
+
+    <div class="lg:col-span-2">
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+        <div class="flex items-center justify-between">
+          <div class="font-semibold">Tips</div>
+          <div class="text-xs text-gray-400">copier / insérer</div>
+        </div>
+
+        <% groups = [
+          ["Markdown", [
+            ["Titre", "# Titre"],
+            ["Sous-titre", "## Sous-titre"],
+            ["Liste", "- item"],
+            ["Checklist", "- [ ] à faire"],
+            ["Gras", "**texte**"],
+            ["Lien", "[titre](https://exemple.com)"],
+            ["Citation", "> citation"],
+            ["Séparateur", "---"]
+          ]],
+          ["Code", [
+            ["Ruby", "```rb\nputs \"hello\"\n```"],
+            ["JS", "```js\nconsole.log(\"ok\")\n```"],
+            ["Bash", "```bash\nbin/dev\n```"]
+          ]],
+          ["Mermaid", [
+            ["Flowchart", "```mermaid\nflowchart LR\n  A[Idée] --> B[Note]\n  B --> C[Projet]\n```"],
+            ["Sequence", "```mermaid\nsequenceDiagram\n  User->>App: écrit une note\n  App-->>User: rendu\n```"],
+            ["Gantt (Mermaid)", "```mermaid\ngantt\n  title Roadmap\n  dateFormat  YYYY-MM-DD\n  section Phase 1\n  Setup :done, 2025-12-27, 3d\n  MVP   :active, 2025-12-30, 5d\n```"]
+          ]]
+        ] %>
+
+        <div class="mt-4 space-y-5">
+          <% groups.each do |group_title, tips| %>
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-semibold text-gray-300 tracking-wide uppercase"><%= group_title %></div>
+                <div class="text-[11px] text-gray-500"><%= tips.size %> items</div>
+              </div>
+
+              <div class="mt-2 space-y-2">
+                <% tips.each do |label, value| %>
+                  <div class="group flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2">
+                    <div class="w-24 shrink-0 text-gray-400 text-xs font-semibold">
+                      <%= label %>
+                    </div>
+
+                    <pre class="flex-1 overflow-x-auto text-gray-200 font-mono text-xs"><code><%= value %></code></pre>
+
+                    <div class="flex items-center gap-2">
+                      <button
+                        type="button"
+                        data-copy="<%= value %>"
+                        class="rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs font-semibold text-gray-200 hover:bg-white/10">
+                        Copier
+                      </button>
+
+                      <button
+                        type="button"
+                        data-insert="<%= value %>"
+                        class="insert-btn hidden rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs font-semibold text-gray-200 hover:bg-white/10">
+                        Insérer
+                      </button>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+
+      <div class="mt-4 flex items-center gap-3">
+        <%= f.submit class: "w-full rounded-2xl bg-white text-black px-5 py-3 font-semibold hover:bg-gray-100" %>
+      </div>
+
+      <div class="mt-3">
+        <%= link_to "Annuler", (@note.persisted? ? note_path(@note) : notes_path),
+          class: "block w-full text-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-semibold text-gray-200 hover:bg-white/7" %>
+      </div>
+    </div>
+  </div>
+<% end %>
